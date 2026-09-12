@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Node
+node_modules/
+.next/
+
+# Build artifacts
+build/
+dist/
+*.zip
+*.pkg
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.log
+.tmp/
+
+# Local Python environments and test caches
+.pytest_cache/
+.tmp_pytest/
+.venv/
+venv/
+env/
+
+# Frontend compiler cache
+frontend/tsconfig.tsbuildinfo
+
+# Installer artifacts
+installer/output/
+installer/dist/
+
+# Local agent/editor metadata
+.agents/
+.workspace/
+.codex/
+
+# Secrets and local application data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+secrets*
+backend/.runtime-data/
+
+# Local diagnostics, scan exports, and personal scratch work
+scratch/
+test_recover.py
+backend/test_*.txt
+backend/test_*.json
+backend/test_*.html
+backend/test_*.pdf
+backend/test_*.sarif
+backend/sarif_test.json
+Untitled design.mp4
+backend/.runtime-auth/

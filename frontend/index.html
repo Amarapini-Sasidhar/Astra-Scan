@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASTRA SCAN</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="scan-grid">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <a href="#" class="brand-link" data-view-link="dashboard">
+        <img src="/static/astra-scan.png" alt="ASTRA SCAN" class="brand-mark">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▥</span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="new-scan"><span class="nav-icon">⌕</span><span>New Scan</span></button>
+        <button class="nav-item" data-view="live-operations"><span class="nav-icon">∿</span><span>Live Operations</span></button>
+        <button class="nav-item" data-view="schedule"><span class="nav-icon">◷</span><span>Schedule</span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">⧉</span><span>Reports</span></button>
+      </nav>
+      <div class="sidebar-meta">
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          <span>Standalone native track</span>
+        </div>
+        <p>Scratch-built Python detection core with native crawl, form attacks, reporting, and operator controls.</p>
+      </div>
+    </aside>
+
+    <div class="mobile-header">
+      <a href="#" class="brand-link" data-view-link="dashboard">
+        <img src="/static/astra-scan.png" alt="ASTRA SCAN" class="brand-mark">
+      </a>
+      <nav class="mobile-nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="new-scan">New Scan</button>
+        <button class="nav-item" data-view="live-operations">Operations</button>
+        <button class="nav-item" data-view="schedule">Schedule</button>
+        <button class="nav-item" data-view="reports">Reports</button>
+      </nav>
+    </div>
+
+    <main class="main-surface">
+      <div id="route-surface" class="route-surface route-fade-in">
+        <section id="view-dashboard" class="view-panel page-wrap">
+          <header class="page-header">
+            <div>
+              <p class="page-kicker">Recon operations</p>
+              <h1>Dashboard</h1>
+            </div>
+            <button class="cta-button" data-view-link="new-scan">New Scan</button>
+          </header>
+          <p id="error-message" class="error hidden"></p>
+          <section class="stats-grid">
+            <article class="card metric-card scan-panel"><div class="metric-top"><span>Total scans</span><strong id="metric-total-scans">0</strong></div><div class="metric-icon cyan">∿</div></article>
+            <article class="card metric-card scan-panel"><div class="metric-top"><span>Running</span><strong id="metric-running">0</strong></div><div class="metric-icon amber">↗</div></article>
+            <article class="card metric-card scan-panel"><div class="metric-top"><span>Completed</span><strong id="metric-completed">0</strong></div><div class="metric-icon cyan">▣</div></article>
+            <article class="card metric-card scan-panel"><div class="metric-top"><span>Scheduled</span><strong id="metric-scheduled">0</strong></div><div class="metric-icon amber">◷</div></article>
+          </section>
+          <section class="content-grid">
+            <article class="card scan-panel">
+              <div class="card-head">
+                <div>
+                  <h2>Recent Scans</h2>
+                  <p class="card-subtext">Latest native sessions</p>
+                </div>
+                <button id="refresh-button" class="quiet-button">Refresh</button>
+              </div>
+              <div id="dashboard-scan-list" class="scan-list"></div>
+            </article>
+            <article class="card scan-panel">
+              <div class="card-head">
+                <div>
+                  <h2>Severity Snapshot</h2>
+                  <p class="card-subtext">Live breakdown from the selected session</p>
+                </div>
+              </div>
+              <div class="severity-grid" id="severity-grid"></div>
+              <div class="summary-stack" id="dashboard-summary"></div>
+            </article>
+          </section>
+        </section>
+
+        <section id="view-new-scan" class="view-panel page-wrap hidden">
+          <div class="scan-launch-wrap">
+            <article class="card scan-panel launch-card">
+              <div class="launch-chip">Full automated assessment</div>
+              <h1>Launch ASTRA SCAN</h1>
+              <p class="launch-copy">The native engine automatically crawls in-scope routes, discovers forms, applies active payload families, and streams operator-visible execution state.</p>
+              <div class="launch-form">
+                <input id="target-input" type="text" value="https://public-firing-range.appspot.com/reflected/index.html?value=test" aria-label="Target URL" placeholder="https://example.com">
+                <select id="port-profile-input" aria-label="Port profile">
+                  <option value="common">Common ports</option>
+                  <option value="enterprise-likely">Enterprise likely 150</option>
+                  <option value="well-known">Well-known 1-1023</option>
+                  <option value="well-known-registered">Well-known + registered 1-49151</option>
+                </select>
+                <label class="payload-import-control" for="payload-file-input">
+                  <span class="payload-import-title">Import payloads</span>
+                  <span id="payload-file-summary" class="payload-import-summary">TXT, JSON, CSV, TSV</span>
+                </label>
+                <input id="payload-file-input" class="payload-file-input" type="file" multiple accept=".txt,.lst,.payload,.json,.csv,.tsv" aria-label="Custom payload files">
+                <button id="scan-button" class="cta-button">SCAN</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-live-operations" class="view-panel page-wrap hidden">
+          <header class="page-header">
+            <div>
+              <p class="page-kicker">Live operations</p>
+              <h1>Operations</h1>
+            </div>
+          </header>
+          <section class="content-grid">
+            <article class="card scan-panel">
+              <div class="card-head">
+                <div>
+                  <h2>Scan Sessions</h2>
+                  <p class="card-subtext">Select a live or historical native run</p>
+                </div>
+              </div>
+              <div id="scan-list" class="scan-list"></div>
+            </article>
+            <article class="card scan-panel detail-panel">
+              <div id="scan-detail" class="detail-state empty">Select a scan to inspect live operations.</div>
+            </article>
+          </section>
+        </section>
+
+        <section id="view-schedule" class="view-panel page-wrap hidden">
+          <header class="page-header">
+            <div>
+              <p class="page-kicker">Scheduled operations</p>
+              <h1>Schedule Scans</h1>
+            </div>
+          </header>
+          <section class="content-grid">
+            <article class="card scan-panel">
+              <div class="card-head">
+                <div>
+                  <h2>New Schedule</h2>
+                  <p class="card-subtext">Queue a native assessment for later execution</p>
+                </div>
+              </div>
+              <div class="stack compact">
+                <input id="schedule-target" type="text" placeholder="https://target.example/path?param=value">
+                <input id="schedule-datetime" type="datetime-local">
+                <button id="schedule-button" class="cta-button">Schedule</button>
+              </div>
+            </article>
+            <article class="card scan-panel">
+              <div class="card-head">
+                <div>
+                  <h2>Scheduled Jobs</h2>
+                  <p class="card-subtext">Native scheduler queue</p>
+                </div>
+              </div>
+              <div id="schedule-list" class="list-stack"></div>
+            </article>
+          </section>
+        </section>
+
+        <section id="view-reports" class="view-panel page-wrap hidden">
+          <header class="page-header">
+            <div>
+              <p class="page-kicker">Report archive</p>
+              <h1>Reports</h1>
+            </div>
+          </header>
+          <article class="card scan-panel notice-card">
+            <h2>Important report retention notice</h2>
+            <p>Please download your assessment reports promptly after review. The standalone product track does not yet implement long-term archival retention.</p>
+          </article>
+          <article class="card scan-panel reports-card">
+            <div id="reports-list" class="report-stack"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-strip">
+      <div class="footer-inner">
+        <img src="/static/astra-scan.png" alt="ASTRA SCAN" class="footer-brand">
+        <span>Test on authorised targets only.</span>
+      </div>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
